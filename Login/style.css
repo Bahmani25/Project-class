@@ -1,0 +1,402 @@
+
+/* تنظیمات اولیه */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #06452c;
+    --green-dark: #003c25;
+    --cream: #f8edcf;
+    --text: #263d2e;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+}
+
+/* پس زمینه */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    background: var(--green-dark);
+    z-index: -1;
+}
+
+body::before {
+    width: 600px;
+    height: 400px;
+    top: -140px;
+    left: -100px;
+    border-radius: 0 0 75% 0;
+    transform: rotate(-8deg);
+}
+
+body::after {
+    width: 550px;
+    height: 450px;
+    bottom: -300px;
+    right: -120px;
+    border-radius: 75% 0 0 0;
+    transform: rotate(-8deg);
+}
+
+/* مرکز صفحه */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* کارت ورود */
+
+.login-card {
+    width: 620px;
+    max-width: 100%;
+    background: rgba(255, 245, 221, 0.94);
+    padding: 20px 47px 25px;
+    border-radius: 45px;
+    box-shadow: 0 22px 35px rgba(0, 0, 0, 0.24);
+    text-align: center;
+    position: relative;
+}
+
+/* آیکون بالای کارت */
+
+.top-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--green);
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top-icon span {
+    width: 55px;
+    height: 55px;
+    color: var(--cream);
+}
+
+.top-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* عنوان */
+
+.login-header {
+    margin-bottom: 25px;
+}
+
+.login-header h1 {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 3px;
+}
+
+.login-header p {
+    font-size: 18px;
+    color: #514c3f;
+    font-weight: 400;
+}
+
+/* فیلدهای ورودی */
+
+.input-group {
+    height: 70px;
+    border: 2px solid var(--green);
+    border-radius: 45px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 19px;
+    padding: 0 25px;
+    transition: 0.3s;
+}
+
+.input-group:focus-within {
+    box-shadow: 0 0 0 4px rgba(6, 69, 44, 0.10);
+}
+
+.input-group input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--green);
+    padding: 0 12px;
+    text-align: right;
+}
+
+.input-group input::placeholder {
+    color: #77705d;
+    opacity: 1;
+}
+
+.input-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lock-icon {
+    width: 35px;
+    height: 35px;
+}
+
+/* دکمه نمایش رمز */
+
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    color: var(--green);
+}
+
+.toggle-password svg {
+    width: 32px;
+    height: 32px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* گزینه ها */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 22px;
+    font-size: 14px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember input {
+    display: none;
+}
+
+.custom-check {
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border: 2px solid var(--green);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-check svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    opacity: 0;
+}
+
+.remember input:checked + .custom-check {
+    background: var(--green);
+}
+
+.remember input:checked + .custom-check svg {
+    opacity: 1;
+}
+
+.form-options a,
+.register-section a {
+    text-decoration: none;
+    color: #4c483d;
+    transition: 0.3s;
+}
+
+.form-options a:hover,
+.register-section a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+/* دکمه ورود */
+
+.login-button {
+    width: 100%;
+    height: 72px;
+    border: none;
+    border-radius: 45px;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #00351f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 55, 35, 0.2);
+}
+
+.login-button svg {
+    width: 30px;
+    height: 30px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* جداکننده */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 15px 18px;
+}
+
+.divider span {
+    height: 2px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, var(--green), transparent);
+}
+
+.divider p {
+    font-size: 17px;
+}
+
+/* ثبت نام */
+
+.register-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+    font-size: 16px;
+    padding-bottom: 0;
+}
+
+/* موبایل */
+
+@media (max-width: 600px) {
+
+    .login-container {
+        padding: 20px 15px;
+    }
+
+    .login-card {
+        padding: 25px 22px;
+        border-radius: 30px;
+    }
+
+    .top-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .login-header h1 {
+        font-size: 32px;
+    }
+
+    .login-header p {
+        font-size: 15px;
+    }
+
+    .input-group {
+        height: 60px;
+        padding: 0 15px;
+    }
+
+    .input-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .form-options {
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .custom-check {
+        width: 29px;
+        height: 29px;
+    }
+
+    .login-button {
+        height: 62px;
+        font-size: 18px;
+    }
+
+    .register-section {
+        gap: 20px;
+        font-size: 13px;
+    }
+
+    body::before {
+        width: 300px;
+        height: 250px;
+    }
+
+    body::after {
+        width: 300px;
+        height: 250px;
+    }
+}
+
+@media (max-width: 360px) {
+    .login-card {
+        padding: 20px 15px;
+    }
+
+    .form-options {
+        font-size: 10px;
+    }
+
+    .register-section {
+        gap: 12px;
+    }
+}
